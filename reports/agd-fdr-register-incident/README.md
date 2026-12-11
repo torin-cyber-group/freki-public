@@ -1,6 +1,6 @@
 # Attorney-General's Department: Family Dispute Resolution Register cyber incident
 
-**DRAFT** · **TLP:CLEAR** · Audience: threat intelligence analysts and stakeholders · Information current as of 01:45 UTC on 11 December 2026
+**DRAFT** · **TLP:CLEAR** · Audience: threat intelligence analysts and stakeholders · Information current as of 21:30 UTC on 11 December 2026
 
 This is a draft. It may change as reporting develops and after review.
 
@@ -8,10 +8,22 @@ Built with [Report Builder](https://github.com/hmoodie-gif/report-builder) and [
 
 Card numbers such as F-09 refer to the evidence appendix at the end, which gives the source of each point.
 
+## Contents
+
+- [Key judgements](#key-judgements)
+- [What the department has said](#what-the-department-has-said)
+- [Who is saying what](#who-is-saying-what)
+- [Timeline](#timeline)
+- [Conflicts in reporting](#conflicts-in-reporting)
+- [What we don't know](#what-we-dont-know)
+- [What to do](#what-to-do)
+- [Sources](#sources)
+- [Appendix: evidence](#appendix-evidence)
+
 ## Key judgements
 
-- **The department's statement of 10 December is the only primary source.** Every outlet repeats it. Only two add anything from their own reporting: the Sydney Morning Herald quotes the department's email to practitioners and says the few directly affected were phoned (F-10, F-11), and the Guardian cites an unnamed source who puts the number affected in the single digits (F-18).
-- **The main risk is to practitioners' physical safety, not their finances.** The data that may have been accessed includes the residential addresses and dates of birth of people who work on family law matters, many involving family violence. The department's own email says this "may give rise to particular privacy and safety concerns" (F-04, F-11). We assess this with moderate confidence: nothing public says whether the data has been used or published.
+- **The department's statement of 10 December is the only primary source.** Every outlet repeats it. Only three add anything from their own reporting: the Sydney Morning Herald quotes the department's email to practitioners and says the few directly affected were phoned (F-10, F-11), the Guardian cites an unnamed source who puts the number affected in the single digits (F-18), and ABC News quotes more of the email, including its apology (F-34).
+- **The main risk is to practitioners' physical safety, not their finances.** The data that may have been accessed includes the residential addresses and dates of birth of people who work on family law matters, many involving family violence. The department's own email says this "may give rise to particular privacy and safety concerns" (F-04, F-11), and, as ABC quotes it, asks practitioners to consider physical safety "particularly if you have experienced family violence, stalking or harassment" (F-34). We assess this with moderate confidence: nothing public says whether the data has been used or published.
 - **Nothing public explains how it happened or who did it.** The department says only that a vulnerability was identified and remediated. No source attributes the incident, reports a claim of responsibility, or links it to this week's attacks on Australian companies (F-02, F-26, F-33).
 - **Some reporting goes further than the statement.** Outlets report as fact what the department says "may" have happened, describe those affected as Family Court practitioners, or date the statement to Friday. These differences are listed under Conflicts in reporting, without resolving them.
 
@@ -21,7 +33,7 @@ Card numbers such as F-09 refer to the evidence appendix at the end, which gives
 - **The register:** a public-facing register for 2,500 FDR practitioners, including accredited practitioners, applicants, and cancelled and suspended practitioners. It remains in operation (F-03). iTnews describes it as publicly searchable, listing practitioners' details and fees (F-23).
 - **Data that may have been accessed:** full name (including any pseudonym), gender, email address, phone number, residential address and date of birth. There is "no evidence at this stage" that proof of identity documents were accessed, and the register holds no financial records or client information (F-04, F-05).
 - **Who is affected:** the department is notifying a small cohort it can confirm were affected, and all potentially affected individuals. It gives no number for either group (F-06, F-25).
-- **Advice:** everyone on the register should be vigilant about unexpected emails, calls and texts (F-07). The department's email to practitioners, as quoted by the Sydney Morning Herald, also advises them to review their safety arrangements, seek advice from security personnel where appropriate, and report threats or harassment to police (F-12).
+- **Advice:** everyone on the register should be vigilant about unexpected emails, calls and texts (F-07). The department's email to practitioners, as quoted by the Sydney Morning Herald, also advises them to review their safety arrangements, seek advice from security personnel where appropriate, and report threats or harassment to police (F-12). As quoted by ABC News, it also asks them to consider any physical safety implications of the potential disclosure of their residential address, particularly where they have experienced family violence, stalking or harassment, and suggests advice from their employer or a support service such as IDCare (F-34, F-35).
 - **Notifications:** the Office of the Australian Information Commissioner (OAIC) and the Australian Signals Directorate (ASD) (F-08).
 - **Date and contact:** the statement is dated 10 December 2026. Enquiries go to fdr.privacyincident@ag.gov.au or the department's contact form (F-09, F-06).
 
@@ -43,6 +55,7 @@ Most coverage restates the statement within two hours of the Sydney Morning Hera
 | Capital Brief | 11 December, 01:11 | Calls the findings "preliminary"; places it in a wave of breaches | "unauthorised access" | F-30 |
 | Cyber Daily | 11 December, 01:13 | Restates the statement; places it in this week's wave of attacks | "cyber attack" | F-28 |
 | Australian Cyber Security Magazine | 11 December, 01:37 | Number affected not disclosed; no perpetrator, vulnerability or link to other incidents disclosed; the Attorney-General spoke on breaches on 9 December | "cyber breach" | F-25, F-26, F-27 |
+| ABC News (Paige Cockburn), article | 11 December, 04:57 (3:57pm AEDT) | More of the department's email: consider physical safety, "particularly if you have experienced family violence, stalking or harassment"; an apology; IDCare suggested. The Prime Minister would not be drawn on this incident | "cyber attack", "cyber breach"; photo captions say "involving the Family Court" | F-34, F-35, F-36, F-37 |
 | GazeWire and MLQ.ai (aggregators) | 11 December, 01:16 (GazeWire); MLQ.ai's time is unreliable | Repeat the Guardian's single-digit figure | "breach", "attackers" | F-32 |
 
 *Sources on the incident, in order of first publication. Times are from each page's own metadata, converted to UTC.*
@@ -71,6 +84,8 @@ Who reported what, and when. Times are UTC (AEDT is UTC+11); a row without a tim
 | 11 December, 01:16 | GazeWire | Aggregated report published | F-32 |
 | 11 December, 01:37 | Australian Cyber Security Magazine | Article published | F-25 |
 | 11 December, 01:45 | This report | Sources last checked: no attribution, claim of responsibility or technical detail found | F-33 |
+| 11 December, 04:57 | ABC News (Paige Cockburn) | Article quotes more of the department's email, its apology and the IDCare referral | F-34, F-35 |
+| 11 December, about 21:20 | This report (review 3) | Sources re-checked: no attribution, claim of responsibility, figure for those affected, or OAIC, ASD or peak-body statement found; the department's statement page wasn't re-read | F-38 |
 
 *Timeline of reporting, oldest first. Updated at each review.*
 
@@ -87,7 +102,7 @@ Where reporting differs from the department's statement, or sources differ from 
 | Proof of identity documents | "no evidence at this stage" that they were accessed | SMH: "no proof of identity documents were accessed" | F-05, F-14 |
 | How many people are affected? | A "small cohort" confirmed, plus "all potentially affected individuals"; no number | SMH: "small", and phoned. Guardian's unnamed source: single digits. ACSM: total not disclosed | F-06, F-10, F-18, F-25 |
 | Who is on the register? | 2,500 practitioners, including accredited practitioners, applicants, and cancelled and suspended practitioners | SMH: "2500 accredited practitioners" | F-03, F-14 |
-| Whose system, and who is affected? | The department's FDR Register; FDR practitioners | SMH headline: "family court practitioners, domestic violence cases"; SMH page title: "Michelle Rowland's federal office hacked". Guardian: "The attorney general's office said…" | F-15, F-20 |
+| Whose system, and who is affected? | The department's FDR Register; FDR practitioners | SMH headline: "family court practitioners, domestic violence cases"; SMH page title: "Michelle Rowland's federal office hacked". Guardian: "The attorney general's office said…". ABC photo captions: "a cyber breach involving the Family Court"; "Those working within the Family Court" | F-15, F-20, F-36 |
 | Were other areas of the department affected? | Not addressed | SMH: "The breach did not affect other areas of the department" | F-10 |
 | How firm are the findings? | "Based on the current investigation" | Capital Brief: "Preliminary investigations indicate" | F-04, F-30 |
 
@@ -105,13 +120,14 @@ Where reporting differs from the department's statement, or sources differ from 
 
 ## What to do
 
-- **If you are, employ or support FDR practitioners:** pass on the department's safety advice: review safety arrangements, seek advice from security personnel where appropriate, and report threats or harassment to police (F-12).
+- **If you are, employ or support FDR practitioners:** pass on the department's safety advice: review safety arrangements, seek advice from security personnel where appropriate, and report threats or harassment to police (F-12). The email also points to IDCare, Australia's national cyber incident support service (F-35).
 - **Treat unexpected contact about the incident with caution.** The department urges vigilance about unexpected emails, calls and texts (F-07). Publicised breaches are often followed by messages that impersonate the organisation, so check any message about this incident against the department's published contact, fdr.privacyincident@ag.gov.au, before acting on it (F-06).
 - **Watch for:** an updated statement from the department, a figure for those affected, any claim of responsibility or published data, and statements from the OAIC or ASD. These will be checked at each review.
 
 ## Sources
 
 - **ABC News**, *Cyber attacks live: Albanese speaks as Attorney-General's Department targeted*. https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496
+- **ABC News**, *Safety risks flagged for family lawyers after attorney-general cyber attack*. https://www.abc.net.au/news/2026-12-11/australian-attorney-general-department-hit-by-cyber-attack/107489054
 - **Attorney-General's Department**, *Family Dispute Resolution Register Cyber Security Incident Statement (web page)*. https://www.ag.gov.au/about-us/publications/family-dispute-resolution-register-cyber-security-incident-statement
 - **Attorney-General's Department**, *Family Dispute Resolution Register cyber security incident (statement, 10 December 2026)*. https://www.ag.gov.au/about-us/publications/family-dispute-resolution-register-cyber-security-incident-statement
 - **Australian Cyber Security Magazine**, *Attorney-General's Department Confirms Cyber Breach of Family Dispute Resolution Register*. https://australiancybersecuritymagazine.com.au/attorney-generals-department-confirms-cyber-breach-of-family-dispute-resolution-register/
@@ -125,7 +141,7 @@ Where reporting differs from the department's statement, or sources differ from 
 - **Women's Agenda**, *'Review safety arrangements': Family law workers warned after Attorney General's Department hacked*. https://womensagenda.com.au/latest/eds-blog/review-safety-arrangements-family-law-workers-warned-after-attorney-generals-department-hacked/
 - **iTnews**, *A-G's Dept reveals breach of practitioner register*. https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056
 
-Sources were last checked at 01:45 UTC on 11 December 2026.
+Sources were last checked at 21:30 UTC on 11 December 2026.
 
 ## Appendix: evidence
 
@@ -163,3 +179,8 @@ Each point the report rests on, with its source. Points marked *analyst note* ar
 - **F-31**: Separate incident: Queensland says a malicious actor may have obtained information from its justice department (The Guardian, article)
 - **F-32**: Aggregators repeat the Guardian's single-digit figure; MLQ.ai's timestamp is later than our collection time (GazeWire, article)
 - **F-33**: No claim of responsibility, leak listing or technical detail found in public reporting as at 01:45 UTC on 11 December (analyst note)
+- **F-34**: ABC (Paige Cockburn, 3:57pm AEDT on 11 December): the department's email asks practitioners to consider physical safety implications of the potential disclosure of their residential address, particularly if they have experienced family violence, stalking or harassment, and apologises (ABC News, article)
+- **F-35**: ABC: the department's email suggests practitioners seek advice from their employer or a support service such as IDCare (ABC News, article)
+- **F-36**: ABC photo captions describe a cyber breach "involving the Family Court" and warn "those working within the Family Court"; the department's statement concerns its FDR Register (ABC News, photo caption)
+- **F-37**: Prime Minister Albanese would not be drawn on this incident specifically, saying he was concerned about any breach (ABC News, article)
+- **F-38**: No claim of responsibility, leak listing, figure for those affected, or statement from the OAIC, ASD, Law Council or Resolution Institute found in public reporting as at about 21:20 UTC on 11 December (analyst note)
