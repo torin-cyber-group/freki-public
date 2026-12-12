@@ -1,0 +1,21 @@
+rule teampcp_2026_iocs_match {
+  meta:
+    description = "Matches indicators from TeamPCP supply chain campaign 2026"
+    data_table = "TEAMPCP_2026_IOCs"
+
+  events:
+    (
+      $e.principal.ip in %TEAMPCP_2026_IOCs.indicator
+      or $e.target.ip in %TEAMPCP_2026_IOCs.indicator
+      or $e.network.dns.questions.name in %TEAMPCP_2026_IOCs.indicator nocase
+      or $e.target.hostname in %TEAMPCP_2026_IOCs.indicator nocase
+      or $e.target.url in %TEAMPCP_2026_IOCs.indicator
+      or $e.target.file.sha1 in %TEAMPCP_2026_IOCs.indicator nocase
+      or $e.target.process.file.sha1 in %TEAMPCP_2026_IOCs.indicator nocase
+      or $e.target.file.sha256 in %TEAMPCP_2026_IOCs.indicator nocase
+      or $e.target.process.file.sha256 in %TEAMPCP_2026_IOCs.indicator nocase
+    )
+
+  condition:
+    $e
+}

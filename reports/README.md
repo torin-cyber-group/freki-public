@@ -14,6 +14,7 @@ in it can be traced to its source.
 | [CVE-2026-145705 (iis2bleed)](cve-2026-145705/README.md) | http.sys memory disclosure over HTTP/2 and HTTP/3 that can leak the ASP.NET machine key ([executive summary](cve-2026-145705/executive-summary.md)) |
 | [CVE-2026-105519](cve-2026-105519/README.md) | IIS access-restriction bypass, out-of-band fix ([executive summary](cve-2026-105519/executive-summary.md)) |
 | [AGD Family Dispute Resolution Register incident](agd-fdr-register-incident/README.md) | Unauthorised access to the Attorney-General's Department's FDR Register, and how it was reported |
+| [TeamPCP and the GitHub breach](teampcp-2026/README.md) | The 2026 developer supply chain campaign that poisoned Trivy, Checkmarx, LiteLLM, TanStack and Nx Console and reached GitHub's internal repositories ([executive summary](teampcp-2026/executive-summary.md)) |
 
 ## How to read a report
 
