@@ -34,6 +34,56 @@ Every report follows the same layout:
 
 ## How the reports are made
 
+### Report Builder
+
+Every report is written in [Report Builder](https://github.com/hmoodie-gif/report-builder),
+a free, open-source (Apache 2.0) workspace for writing threat intelligence
+reports where every claim can be traced to its source. It runs inside Claude
+(we use Claude Code) and saves each report as plain files in a folder.
+
+Report Builder provides:
+
+- **Evidence cards.** Each source is broken into cards: one point, the exact
+  quote and where it sits in the source. When a card is added, the quote is
+  checked word for word against the source's full text, and the card records
+  whether it matched.
+- **Drafts built from cards.** Each paragraph lists the cards it uses, so
+  every claim links back to its evidence. A report can have several drafts;
+  ours have a tactical version and an executive summary.
+- **Recorded edits.** Every change to a paragraph is made as a single edit
+  with a stated reason, and the draft is snapshotted before each one, so
+  every revision can be traced and undone.
+
+We use Report Builder as released, without changes.
+
+### What Freki adds around it
+
+Freki is the workflow we built on top of Report Builder to research, review
+and publish these reports:
+
+- **A review runbook.** Reports are re-checked on a schedule against vendor
+  advisories, CISA's KEV feed (read directly) and new researcher and media
+  reporting. New evidence goes in only as cards, and paragraphs change only
+  through recorded edits. A source that can't be read is logged as not
+  checked rather than filled in from memory or a search summary.
+- **Reporting rules.** Conflicts between sources are set out side by side
+  and never resolved by picking one. Every indicator is kept, and network
+  indicators are defanged. Absence of reporting is not treated as absence of
+  activity. Reports use Australian English.
+- **An export script.** It turns a draft into the Markdown published here,
+  adding the header, contents list, Sources list and evidence appendix.
+- **An export check.** Before publication, it confirms that every contents
+  link resolves, every cited card is in the evidence appendix, and no live
+  IP address, domain or URL appears outside the Sources list.
+- **Indicator extraction.** Atomic indicators are pulled from the exported
+  report into a validated CSV and the Google SecOps hunting files described
+  below.
+- **Analyst approval.** Nothing is published until an analyst has reviewed
+  it. Each report keeps a private review log of what was checked and
+  changed.
+
+### The steps
+
 1. Sources (vendor advisories, researcher write-ups, government catalogues such as CISA's KEV, media reports) are read in full.
 2. Each point becomes an evidence card in Report Builder: one point, the exact quote, and where it is in the source. Quotes are checked word for word against the source text.
 3. The report is written section by section from the cards, and every paragraph and table row cites the cards it rests on.
