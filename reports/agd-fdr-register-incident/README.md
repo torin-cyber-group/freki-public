@@ -22,7 +22,7 @@ Card numbers such as F-09 refer to the evidence appendix at the end, which gives
 
 ## Key judgements
 
-- **The department's statement of 10 December is the only primary source.** Every outlet repeats it. Only three add anything from their own reporting: the Sydney Morning Herald quotes the department's email to practitioners and says the few directly affected were phoned (F-10, F-11), the Guardian cites an unnamed source who puts the number affected in the single digits (F-18), and ABC News quotes more of the email, including its apology (F-34).
+- **The department's statement of 10 December is the only primary source.** Every outlet repeats it. Only three add new facts about the incident from their own reporting; others add context or commentary (see Who is saying what): the Sydney Morning Herald quotes the department's email to practitioners and says the few directly affected were phoned (F-10, F-11), the Guardian cites an unnamed source who puts the number affected in the single digits (F-18), and ABC News quotes more of the email, including its apology (F-34).
 - **The main risk is to practitioners' physical safety, not their finances.** The data that may have been accessed includes the residential addresses and dates of birth of people who work on family law matters, many involving family violence. The department's own email says this "may give rise to particular privacy and safety concerns" (F-04, F-11), and, as ABC quotes it, asks practitioners to consider physical safety "particularly if you have experienced family violence, stalking or harassment" (F-34). We assess this with moderate confidence: nothing public says whether the data has been used or published.
 - **Nothing public explains how it happened or who did it.** The department says only that a vulnerability was identified and remediated. No source attributes the incident, reports a claim of responsibility, or links it to this week's attacks on Australian companies (F-02, F-26, F-33).
 - **Some reporting goes further than the statement.** Outlets report as fact what the department says "may" have happened, describe those affected as Family Court practitioners, or date the statement to Friday. These differences are listed under Conflicts in reporting, without resolving them.
@@ -45,7 +45,7 @@ Most coverage restates the statement within two hours of the Sydney Morning Hera
 | Source | First published (UTC) | What it adds to the statement | How it describes the incident | Cards |
 |---|---|---|---|---|
 | Attorney-General's Department, statement | 10 December (file created about 10:20) | Primary source | "cyber incident", "unauthorised access", "vulnerability" | F-01, F-09 |
-| Department's email to practitioners (quoted by SMH and Women's Agenda) | Thursday evening, 10 December (AEDT) | Safety warning; advice to review safety arrangements and report threats to police | Not quoted | F-11, F-12 |
+| Department's email to practitioners (quoted by SMH, Women's Agenda and ABC News) | Thursday evening, 10 December (AEDT) | Safety warning; advice to review safety arrangements and report threats to police; consider physical safety; IDCare | Not quoted | F-11, F-12, F-34, F-35 |
 | Sydney Morning Herald (Amber Schultz), marked Exclusive | 11 December, 00:00; updated 00:23 | Notice sent Thursday evening; the few directly affected phoned; no other area of the department affected; the email's wording | "hacked"; "the hackers accessed"; framed around Family Court practitioners and domestic violence cases | F-10, F-13, F-15, F-17 |
 | Guardian (Nick Visser) and its live blog | 10 December, 23:56 (article; modified 01:06 on 11 December) | Unnamed source: affected practitioners are in the single digits | "cyber-attack"; "details accessed included" | F-18, F-19, F-20 |
 | ABC News live blog | 11 December, 00:17 (citing SMH); 00:42 (confirmation) | Confirmation received from the department | "cyber attack", "targeted" | F-24 |
@@ -55,8 +55,8 @@ Most coverage restates the statement within two hours of the Sydney Morning Hera
 | Capital Brief | 11 December, 01:11 | Calls the findings "preliminary"; places it in a wave of breaches | "unauthorised access" | F-30 |
 | Cyber Daily | 11 December, 01:13 | Restates the statement; places it in this week's wave of attacks | "cyber attack" | F-28 |
 | Australian Cyber Security Magazine | 11 December, 01:37 | Number affected not disclosed; no perpetrator, vulnerability or link to other incidents disclosed; the Attorney-General spoke on breaches on 9 December | "cyber breach" | F-25, F-26, F-27 |
-| ABC News (Paige Cockburn), article | 11 December, 04:57 (3:57pm AEDT) | More of the department's email: consider physical safety, "particularly if you have experienced family violence, stalking or harassment"; an apology; IDCare suggested. The Prime Minister would not be drawn on this incident | "cyber attack", "cyber breach"; photo captions say "involving the Family Court" | F-34, F-35, F-36, F-37 |
 | GazeWire and MLQ.ai (aggregators) | 11 December, 01:16 (GazeWire); MLQ.ai's time is unreliable | Repeat the Guardian's single-digit figure | "breach", "attackers" | F-32 |
+| ABC News (Paige Cockburn), article | 11 December, 04:57 (3:57pm AEDT) | More of the department's email: consider physical safety, "particularly if you have experienced family violence, stalking or harassment"; an apology; IDCare suggested. The Prime Minister would not be drawn on this incident | "cyber attack", "cyber breach"; photo captions say "involving the Family Court" | F-34, F-35, F-36, F-37 |
 
 *Sources on the incident, in order of first publication. Times are from each page's own metadata, converted to UTC.*
 
@@ -129,7 +129,7 @@ Where reporting differs from the department's statement, or sources differ from 
 - **ABC News**, *Cyber attacks live: Albanese speaks as Attorney-General's Department targeted*. https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496
 - **ABC News**, *Safety risks flagged for family lawyers after attorney-general cyber attack*. https://www.abc.net.au/news/2026-12-11/australian-attorney-general-department-hit-by-cyber-attack/107489054
 - **Attorney-General's Department**, *Family Dispute Resolution Register Cyber Security Incident Statement (web page)*. https://www.ag.gov.au/about-us/publications/family-dispute-resolution-register-cyber-security-incident-statement
-- **Attorney-General's Department**, *Family Dispute Resolution Register cyber security incident (statement, 10 December 2026)*. https://www.ag.gov.au/about-us/publications/family-dispute-resolution-register-cyber-security-incident-statement
+- **Attorney-General's Department**, *Family Dispute Resolution Register cyber security incident statement (document dated 10 December 2026, linked from the web page)*. https://www.ag.gov.au/about-us/publications/family-dispute-resolution-register-cyber-security-incident-statement
 - **Australian Cyber Security Magazine**, *Attorney-General's Department Confirms Cyber Breach of Family Dispute Resolution Register*. https://australiancybersecuritymagazine.com.au/attorney-generals-department-confirms-cyber-breach-of-family-dispute-resolution-register/
 - **Capital Brief**, *Attorney-General's Department investigates unauthorised access to personal data*. https://www.capitalbrief.com/briefing/attorney-generals-department-investigates-unauthorised-access-to-personal-data-23c81714-abed-4101-85f1-b6f10e435c86/
 - **Cyber Daily**, *Federal A-G's Department hit by cyber attack*. https://www.cyberdaily.au/security/14568-federal-a-g-s-department-hit-by-cyber-attack
@@ -141,7 +141,7 @@ Where reporting differs from the department's statement, or sources differ from 
 - **Women's Agenda**, *'Review safety arrangements': Family law workers warned after Attorney General's Department hacked*. https://womensagenda.com.au/latest/eds-blog/review-safety-arrangements-family-law-workers-warned-after-attorney-generals-department-hacked/
 - **iTnews**, *A-G's Dept reveals breach of practitioner register*. https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056
 
-Sources were last checked at 21:30 UTC on 11 December 2026.
+Source list as of 21:30 UTC on 11 December 2026. Not every source is re-read at each review.
 
 ## Appendix: evidence
 

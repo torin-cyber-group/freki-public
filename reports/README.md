@@ -10,10 +10,10 @@ in it can be traced to its source.
 
 | Report | What it covers |
 |---|---|
-| [CVE-2026-142748 (NemesIIS)](reports/cve-2026-142748/README.md) | Pre-authentication remote code execution in ASP.NET on .NET Framework, exploited at scale ([executive summary](reports/cve-2026-142748/executive-summary.md)) |
-| [CVE-2026-145705 (iis2bleed)](reports/cve-2026-145705/README.md) | http.sys memory disclosure over HTTP/2 and HTTP/3 that can leak the ASP.NET machine key ([executive summary](reports/cve-2026-145705/executive-summary.md)) |
-| [CVE-2026-105519](reports/cve-2026-105519/README.md) | IIS access-restriction bypass, out-of-band fix ([executive summary](reports/cve-2026-105519/executive-summary.md)) |
-| [AGD Family Dispute Resolution Register incident](reports/agd-fdr-register-incident/README.md) | Unauthorised access to the Attorney-General's Department's FDR Register, and how it was reported |
+| [CVE-2026-142748 (NemesIIS)](cve-2026-142748/README.md) | Pre-authentication remote code execution in ASP.NET on .NET Framework, exploited at scale ([executive summary](cve-2026-142748/executive-summary.md)) |
+| [CVE-2026-145705 (iis2bleed)](cve-2026-145705/README.md) | http.sys memory disclosure over HTTP/2 and HTTP/3 that can leak the ASP.NET machine key ([executive summary](cve-2026-145705/executive-summary.md)) |
+| [CVE-2026-105519](cve-2026-105519/README.md) | IIS access-restriction bypass, out-of-band fix ([executive summary](cve-2026-105519/executive-summary.md)) |
+| [AGD Family Dispute Resolution Register incident](agd-fdr-register-incident/README.md) | Unauthorised access to the Attorney-General's Department's FDR Register, and how it was reported |
 
 ## How to read a report
 
