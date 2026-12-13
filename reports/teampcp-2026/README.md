@@ -1,6 +1,6 @@
 # TeamPCP: the 2026 developer supply chain campaign and the GitHub breach
 
-**DRAFT** · **TLP:CLEAR** · Audience: SOC analysts and detection engineers · Information current as of 10:00 UTC on 12 December 2026
+**DRAFT** · **TLP:CLEAR** · Audience: SOC analysts and detection engineers · Information current as of 02:30 UTC on 13 December 2026
 
 This is a draft. It may change as reporting develops and after review.
 
@@ -46,6 +46,7 @@ TeamPCP steals credentials at scale, then sells, leaks or extorts with them (F-4
 
 - **Names:** PCPcat, ShellForce and DeadCatx3 (Flare); UNC6780, as relayed by Help Net Security (we did not read Google's own publication); SHADOW-WATER-058 (Trend Micro) (F-52, F-35, F-45).
 - **Origins:** Flare first recorded the group in December 2025, running a worm against exposed Docker APIs, Kubernetes clusters, Ray dashboards, Redis servers and the React2Shell flaw. Flare says its strength is automating known techniques, not new exploits (F-52, F-53).
+  - Oligo Security (5 August 2026) traces the same infrastructure further back: it links TeamPCP to activity tracked as TA-NATALSTATUS from 2020 to August 2025 and as IronErn, and assesses that TeamPCP ran the ShadowRay 2.0 campaign against Ray clusters in late 2025. Oligo says it can't tell whether this is a rebrand, a shared set of operators or close collaboration (F-67, F-69). See Conflicts in reporting.
 - **Malware:** the FBI names CanisterWorm, SANDCLOCK, Mini Shai-Hulud and its variant Miasma (F-40).
 - **Making money:** the FBI reports extortion, a public leak site and collaboration with other groups. The Vect ransomware group began publishing victims on 15 April with data attributed to TeamPCP credentials. A Vect partnership is claimed but unverified, and a LAPSUS$ link is unconfirmed (F-39, F-46).
 - **Identity:** Trend Micro gives low confidence to the group's identity, origin and any state affiliation (F-46). The payloads skip Russian-language systems, which on its own doesn't show where the operators are (F-57).
@@ -168,6 +169,7 @@ These are set out side by side, without a judgement.
 | Safe Nx Console versions | 18.100.0 and later (Nx); 18.94.0 or 18.96.0 and later (Canadian Cyber Centre) | F-24, F-31 |
 | trivy-action tags affected | 76 of 77 (Aqua Security); 75 of 76 (NCSC Ireland) | F-25, F-44 |
 | Partners | Vect partnership claimed but unverified, LAPSUS$ link unconfirmed (Trend Micro); collaboration with other groups (FBI) | F-46, F-39 |
+| When the group began | First recorded in December 2025 (Flare). Activity traced back to 2020 under other names, TA-NATALSTATUS and IronErn, through shared infrastructure (Oligo Security, August 2026) | F-52, F-67 |
 
 ## What we don't know
 
@@ -176,6 +178,7 @@ These are set out side by side, without a judgement.
 - **Whether the GitHub code was sold or leaked.** We found no public confirmation either way.
 - **Google's reporting.** We did not read Google's own reporting on UNC6780, and the US Department of Justice page on the case did not load (F-35).
 - **Scale.** The AFP's figures are estimates (F-37).
+- **How far back it goes.** Oligo's link to activity since 2020 rests on shared infrastructure and tooling; Oligo itself can't say whether the same people were behind it throughout (F-67).
 
 **What would change our view:** attribution by GitHub, Nx or a government agency; court findings; or new waves using the same markers.
 
@@ -239,6 +242,8 @@ Defanged. Restore a value only in a tool that needs it live. The FBI warns that 
   - Host: `~/Library/LaunchAgents/com.user.gh-token-monitor.plist`, `~/.config/systemd/user/gh-token-monitor.service`; commit message `IfYouRevokeThisTokenItWillWipeTheComputerOfTheOwner`; repository description "Shai-Hulud: Here We Go Again"
 - **Flare, December 2025 cloud worm (F-66):** C2 IPs 67[.]217[.]57[.]240 and 44[.]252[.]85[.]168; payloads at hxxp://44[.]252[.]85[.]168:666/files/ named teampcp.py, kube.py, react.py, redis-deploy.py, BORING_SYSTEM and proxy.sh.
 
+- **Oligo Security, earlier infrastructure (F-68):** masscan[.]cloud, matrix.masscan[.]cloud, auth.masscan[.]cloud and pcp.masscan[.]cloud, and the wildcard subdomains *.bank-phish.masscan[.]cloud and *.test-phish.masscan[.]cloud; natalstatus[.]org/ep9TS2/ndt.sh and 103[.]79[.]77[.]16/ep9TS2/ndt.sh; 67[.]217[.]57[.]240:666/files/netsh and /files/keyen.sh (the address is also in the FBI list); 44[.]252[.]85[.]168:666; 103[.]127[.]134[.]124 (ShadowRay 2.0 reverse shells). Oligo reports these as historical, from 2020 to early 2026; treat them as hunting leads, not blocks.
+
 Trend Micro refers to an indicator section that was not in the copy we captured; we have not checked it.
 
 ## Sources
@@ -251,6 +256,7 @@ Trend Micro refers to an indicator section that was not in the copy we captured;
 - **CISA**, *Known Exploited Vulnerabilities catalogue (version 2026.12.11, read 12 December 2026)*. https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - **Canadian Centre for Cyber Security**, *AL26-013 Security incident impacting GitHub internal repositories*. https://cyber.gc.ca/en/alerts-advisories/al26-013-security-incident-impacting-github-internal-repositories
 - **Cyber Security Agency of Singapore**, *AD-2026-001: Ongoing 'TeamPCP' Supply-Chain Campaign*. https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-001/
+- **CyberScoop**, *Open-source software’s archenemy TeamPCP goes back further than anyone thought (5 August 2026)*. https://cyberscoop.com/teampcp-long-active-history-2020-oligo-security/
 - **FBI**, *FLASH-20260702-01: Cyber Criminal Group TeamPCP (2 July 2026, TLP:CLEAR)*. https://www.ic3.gov/CSA/2026/260702.pdf
 - **Flare**, *Threat Alert: TeamPCP, An Emerging Force in the Cloud Native and Ransomware Landscape (5 February 2026)*. https://flare.io/learn/resources/blog/teampcp-cloud-native-ransomware
 - **GitHub**, *Investigation update: GitHub Enterprise Server signing key rotation (20 May 2026, updated 26 May 2026)*. https://github.blog/security/investigating-unauthorized-access-to-githubs-internal-repositories/
@@ -258,11 +264,12 @@ Trend Micro refers to an indicator section that was not in the copy we captured;
 - **Help Net Security**, *TeamPCP breached GitHub's internal codebase via poisoned VS Code extension (20 May 2026)*. https://www.helpnetsecurity.com/2026/05/20/github-breached-teampcp/
 - **National Cyber Security Centre (Ireland)**, *TeamPCP Supply-Chain Attack (31 March 2026, TLP:CLEAR)*. https://ncsc.gov.ie/pdfs/TeamPCP_Supply-Chain_Attack.pdf
 - **Nx**, *Postmortem: Nx Console v18.95.0 supply-chain compromise (21 May 2026)*. https://nx.dev/blog/nx-console-v18-95-0-postmortem
+- **Oligo Security**, *New Intelligence Links TeamPCP to ShadowRay 2.0 and Traces Activity back to 2020 (5 August 2026)*. https://www.oligo.security/blog/new-intelligence-links-teampcp-to-shadowray-2-0-and-traces-activity-back-to-2020
 - **Trend Micro**, *Analyzing TeamPCP's Supply Chain Attacks: Checkmarx KICS and elementary-data in CI/CD Credential Theft*. https://www.trendmicro.com/en_us/research/26/e/analyzing-teampcp-supply-chain-attacks.html
 - **Wiz**, *Mini Shai-Hulud Strikes Again: TanStack + more npm Packages Compromised (11 May 2026)*. https://www.wiz.io/blog/mini-shai-hulud-strikes-again-tanstack-more-npm-packages-compromised
 - **iTnews**, *NDIA fended off March TeamPCP supply-chain hackers (19 August 2026)*. https://www.itnews.com.au/news/ndia-fended-off-march-teampcp-supply-chain-hackers-628227
 
-Source list as of 10:00 UTC on 12 December 2026. Not every source is re-read at each review.
+Source list as of 02:30 UTC on 13 December 2026. Not every source is re-read at each review.
 
 ## Appendix: evidence
 
@@ -332,3 +339,6 @@ Each point the report rests on, with its source. Points marked *analyst note* ar
 - **F-64**: NCSC Ireland indicators: C2 domains aquasecurtiy[.]org, scan.aquasecurtiy[.]org, checkmarx[.]zone, models.litellm[.]cloud, an icp0[.]io host and plug-tab-protective-relay.trycloudflare[.]com; IPs 209.159.147[.]239 and 45.148.10[.]212; tpcp.tar.gz files (National Cyber Security Centre (Ireland), Indicators of Compromise)
 - **F-65**: Wiz indicators for the TanStack wave: router_init.js, setup.mjs and tarball hashes; C2 git-tanstack[.]com and 83[.]142[.]209[.]194; Session network endpoints; gh-token-monitor persistence; commit message IfYouRevokeThisTokenItWillWipeTheComputerOfTheOwner (Wiz, Indicators of compromise)
 - **F-66**: Flare: primary C2 67[.]217[.]57[.]240 seen on 182 hosts and a secondary node 44[.]252[.]85[.]168 on three more; payloads served from port 666 (Flare, Infrastructure)
+- **F-67**: Oligo Security links TeamPCP to activity tracked as TA-NATALSTATUS (2020 to August 2025) and IronErn, and assesses TeamPCP ran ShadowRay 2.0; it says it can't be certain whether this is a rebrand, shared operators or close collaboration (Oligo Security, Key findings)
+- **F-68**: IOC (Oligo Security): masscan[.]cloud and subdomains (matrix., auth., pcp., bank-phish., test-phish.); natalstatus[.]org/ep9TS2/ndt.sh; 103.79.77[.]16/ep9TS2/ndt.sh; 67.217.57[.]240:666/files/ (netsh, keyen.sh); 44.252.85[.]168:666; 103.127.134[.]124 (ShadowRay 2.0 reverse shells) (Oligo Security, TA-NATALSTATUS IronErn and the TeamPCP Connection)
+- **F-69**: CyberScoop reported Oligo's findings on 5 August; Oligo's CTO said TeamPCP was likely behind other attacks not yet attributed to it (CyberScoop, article)

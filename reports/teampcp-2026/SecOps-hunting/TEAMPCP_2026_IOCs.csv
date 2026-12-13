@@ -56,3 +56,10 @@ url,http://44.252.85.168:666/files/react.py
 url,http://44.252.85.168:666/files/redis-deploy.py
 url,http://44.252.85.168:666/files/BORING_SYSTEM
 url,http://44.252.85.168:666/files/proxy.sh
+domain,masscan.cloud
+domain,matrix.masscan.cloud
+domain,auth.masscan.cloud
+domain,pcp.masscan.cloud
+domain,natalstatus.org
+ipv4,103.79.77.16
+ipv4,103.127.134.124

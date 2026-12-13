@@ -15,6 +15,7 @@ in it can be traced to its source.
 | [CVE-2026-105519](cve-2026-105519/README.md) | IIS access-restriction bypass, out-of-band fix ([executive summary](cve-2026-105519/executive-summary.md)) |
 | [AGD Family Dispute Resolution Register incident](agd-fdr-register-incident/README.md) | Unauthorised access to the Attorney-General's Department's FDR Register, and how it was reported |
 | [TeamPCP and the GitHub breach](teampcp-2026/README.md) | The 2026 developer supply chain campaign that poisoned Trivy, Checkmarx, LiteLLM, TanStack and Nx Console and reached GitHub's internal repositories ([executive summary](teampcp-2026/executive-summary.md)) |
+| [Woolworths Group cyber incidents](woolworths-cyber-incident-2026/README.md) | The December 2026 customer database breach, the second incident that took online services down, the data offered for sale, and what it means for Australian organisations ([executive summary](woolworths-cyber-incident-2026/executive-summary.md)) |
 
 ## How to read a report
 

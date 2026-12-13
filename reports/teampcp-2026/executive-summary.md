@@ -1,6 +1,6 @@
 # TeamPCP: the 2026 developer supply chain campaign and the GitHub breach – executive summary
 
-**DRAFT** · **TLP:CLEAR** · Audience: executives and board members · Information current as of 10:00 UTC on 12 December 2026
+**DRAFT** · **TLP:CLEAR** · Audience: executives and board members · Information current as of 02:30 UTC on 13 December 2026
 
 This is a draft. It may change as reporting develops and after review.
 
@@ -57,4 +57,4 @@ Technical detail for the security team, including what to check, the indicators 
 - **Trend Micro**, *Analyzing TeamPCP's Supply Chain Attacks: Checkmarx KICS and elementary-data in CI/CD Credential Theft*. https://www.trendmicro.com/en_us/research/26/e/analyzing-teampcp-supply-chain-attacks.html
 - **iTnews**, *NDIA fended off March TeamPCP supply-chain hackers (19 August 2026)*. https://www.itnews.com.au/news/ndia-fended-off-march-teampcp-supply-chain-hackers-628227
 
-Source list as of 10:00 UTC on 12 December 2026. Not every source is re-read at each review.
+Source list as of 02:30 UTC on 13 December 2026. Not every source is re-read at each review.
