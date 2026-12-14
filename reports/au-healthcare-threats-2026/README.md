@@ -1,6 +1,6 @@
 # Threats to Australian healthcare providers in 2026: phishing, business email compromise and data extortion
 
-**DRAFT** · **TLP:CLEAR** · Audience: executives, SOC analysts, threat hunters, detection engineers and incident responders · Information current as of 00:16 UTC on 14 December 2026
+**DRAFT** · **TLP:CLEAR** · Audience: executives, SOC analysts, threat hunters, detection engineers and incident responders · Information current as of 06:04 UTC on 14 December 2026
 
 This is a draft. It may change as reporting develops and after review.
 
@@ -157,6 +157,8 @@ These hunts rest on behaviour that the sources describe. Tune them to your own e
 | Staging and exfiltration tools | EDR, proxy | rclone, 7-Zip, WinRAR, NetScan or FileZilla on servers where they are not normally used | F-10, F-11 |
 | Look-alike domains | Domain monitoring | New registrations combining your name with "it", "helpdesk" or "support", or imitating your suppliers | F-28, F-06 |
 
+Draft Google SecOps rules for these hunts are in the report's SecOps-hunting folder (AU_HEALTHCARE_THREATS_2026_behaviour_hunts.yaral), next to the indicator lookup rule. They have not been tested against live data. Field mappings for inbox rules, email links and Teams events differ between parsers, the volume thresholds are placeholders, and the ScreenConnect rule needs your provider's relay added to its allow list. Run them as manual hunts before enabling alerts.
+
 ## What to do
 
 Our recommendations, in order of urgency. Where ASD's ACSC gives the advice, it is cited.
@@ -265,7 +267,7 @@ GuidePoint published these from leaked SRG chats covering August 2025 to Septemb
 - **iTnews**, *Monash IVF says hackers used social engineering to copy patient data (December 2026)*. https://www.itnews.com.au/news/monash-ivf-says-social-engineering-helped-hackers-copy-patient-data-630868
 - **techpartner.news**, *Large-scale data breaches rise sharply in first half of 2026, OAIC figures show*. https://www.techpartner.news/news/large-scale-data-breaches-rise-sharply-in-first-half-of-2026-oaic-figures-show-629994
 
-Source list as of 00:16 UTC on 14 December 2026. Not every source is re-read at each review.
+Source list as of 06:04 UTC on 14 December 2026. Not every source is re-read at each review.
 
 ## Appendix: evidence
 

@@ -1,0 +1,199 @@
+// Behavioural hunts for "Threats to Australian healthcare providers in 2026".
+// DRAFT, NOT TESTED. Each rule comes from the report's "What to hunt for"
+// table; the card references are in each rule's meta.
+// Field names follow Google SecOps UDM, but where a parser puts vendor fields
+// (inbox rule names, Teams participants, email URLs) differs between parsers.
+// Check each rule against a week of your own data in the Rules Editor before
+// you enable alerting. Several of these match routine IT work.
+
+// 1. ScreenConnect client reporting to a relay your IT provider does not use.
+//    The client's command line carries the relay host (h=) and port (p=).
+rule au_hc_screenconnect_unapproved_relay {
+  meta:
+    description = "ScreenConnect client launched with a relay not on the approved list"
+    report = "au-healthcare-threats-2026"
+    cards = "F-39, F-13"
+  events:
+    $p.metadata.event_type = "PROCESS_LAUNCH"
+    $p.target.process.file.full_path = /ScreenConnect\.(ClientService|WindowsClient)\.exe$/ nocase
+    $p.target.process.command_line = /[?&]h=([^&\s"]+)/ nocase
+    // Replace with the relay(s) your provider actually uses.
+    not $p.target.process.command_line = /[?&]h=(instance-[a-z0-9-]+\.screenconnect\.com|relay\.YOUR-MSP\.example)/ nocase
+    $p.principal.hostname = $host
+  match:
+    $host over 1d
+  outcome:
+    $cmd = array_distinct($p.target.process.command_line)
+  condition:
+    $p
+}
+
+// 2. Outbound connections on ScreenConnect's relay port to anything that is
+//    not ScreenConnect's own cloud.
+rule au_hc_port_8041_not_screenconnect_cloud {
+  meta:
+    description = "Outbound TCP 8041 to a host other than screenconnect.com"
+    cards = "F-39"
+  events:
+    $n.metadata.event_type = "NETWORK_CONNECTION"
+    $n.target.port = 8041
+    not $n.target.hostname = /\.screenconnect\.com$/ nocase
+    $n.principal.hostname = $host
+  match:
+    $host over 1d
+  outcome:
+    $dest = array_distinct($n.target.ip)
+  condition:
+    $n
+}
+
+// 3. Any new remote access tool. Hunt rather than alert: join the results
+//    by hand against inbound calls or Teams chats to the same user.
+rule au_hc_remote_access_tool_launch {
+  meta:
+    description = "Remote access tool launched (ScreenConnect, AnyDesk, Quick Assist and similar)"
+    cards = "F-13, F-15, F-39"
+  events:
+    $p.metadata.event_type = "PROCESS_LAUNCH"
+    $p.target.process.file.full_path = /\\(ScreenConnect[^\\]*|AnyDesk|quickassist|TeamViewer[^\\]*|AteraAgent|rustdesk|Splashtop[^\\]*|SRService)\.exe$/ nocase
+    $p.principal.hostname = $host
+  match:
+    $host over 1h
+  condition:
+    $p
+}
+
+// 4. Inbox rules created or changed. Filter the results for blank or
+//    one-character names (the BEC case used ".") and for actions that
+//    delete, move or mark as read, or match "invoice", "payment", "Approved".
+rule au_hc_inbox_rule_change {
+  meta:
+    description = "Exchange Online inbox rule created or changed"
+    cards = "F-44"
+  events:
+    $r.metadata.product_event_type = /^(New-InboxRule|Set-InboxRule|UpdateInboxRules)$/
+    $r.principal.user.userid = $user
+  match:
+    $user over 1h
+  condition:
+    $r
+}
+
+// 5. Send then delete: a burst of sent mail, then deletions, from one mailbox.
+//    Needs mailbox auditing of Send and delete actions. Tune the threshold.
+rule au_hc_send_burst_then_delete {
+  meta:
+    description = "Many messages sent then deleted from one mailbox within an hour"
+    cards = "F-44, F-48"
+  events:
+    $s.metadata.product_event_type = "Send"
+    $s.principal.user.userid = $user
+    $d.metadata.product_event_type = /^(SoftDelete|HardDelete|MoveToDeletedItems)$/
+    $d.principal.user.userid = $user
+  match:
+    $user over 1h
+  outcome:
+    $sent = count_distinct($s.metadata.id)
+    $deleted = count_distinct($d.metadata.id)
+  condition:
+    #s > 50 and #d > 20
+}
+
+// 6. Failed then successful sign-in seconds apart from outside Australia,
+//    the pattern seen when SMS MFA was passed.
+rule au_hc_fail_then_success_overseas {
+  meta:
+    description = "Failed then successful sign-in within 2 minutes from outside Australia"
+    cards = "F-44, F-45"
+  events:
+    $f.metadata.event_type = "USER_LOGIN"
+    $f.security_result.action = "BLOCK"
+    $f.target.user.userid = $user
+    $o.metadata.event_type = "USER_LOGIN"
+    $o.security_result.action = "ALLOW"
+    $o.target.user.userid = $user
+    $o.principal.ip_geo_artifact.location.country_or_region != "Australia"
+    $f.metadata.event_timestamp.seconds < $o.metadata.event_timestamp.seconds
+  match:
+    $user over 2m
+  outcome:
+    $ips = array_distinct($o.principal.ip)
+    $country = array_distinct($o.principal.ip_geo_artifact.location.country_or_region)
+  condition:
+    $f and $o
+}
+
+// 7. Bulk downloads from SharePoint or OneDrive by one account.
+rule au_hc_bulk_download {
+  meta:
+    description = "Unusually many SharePoint or OneDrive downloads by one account in an hour"
+    cards = "F-15, F-13"
+  events:
+    $d.metadata.product_event_type = /^(FileDownloaded|FileSyncDownloadedFull)$/
+    $d.principal.user.userid = $user
+  match:
+    $user over 1h
+  outcome:
+    $files = count_distinct($d.target.file.full_path)
+  condition:
+    // Set from your own baseline.
+    #d > 500
+}
+
+// 8. Staging and exfiltration tools used by INC Ransom affiliates.
+//    rclone is often renamed, so also match its typical arguments.
+rule au_hc_staging_exfil_tools {
+  meta:
+    description = "rclone, 7-Zip, WinRAR, NetScan or FileZilla, or rclone-style arguments"
+    cards = "F-10, F-11"
+  events:
+    $p.metadata.event_type = "PROCESS_LAUNCH"
+    (
+      $p.target.process.file.full_path = /\\(rclone|7z|7za|7zg|rar|winrar|netscan|filezilla)\.exe$/ nocase
+      or $p.target.process.command_line = /\s(copy|sync)\s.*(--transfers|--multi-thread-streams|--no-check-certificate|mega:|ftp:|sftp:)/ nocase
+    )
+    $p.principal.hostname = $host
+  match:
+    $host over 1h
+  outcome:
+    $cmd = array_distinct($p.target.process.command_line)
+  condition:
+    $p
+}
+
+// 9. New account then added to a privileged group on the same domain
+//    controller within a day (Windows 4720, then 4728, 4732 or 4756).
+rule au_hc_new_account_made_admin {
+  meta:
+    description = "Account created then added to a privileged group within 24 hours"
+    cards = "F-11"
+  events:
+    $c.metadata.product_event_type = "4720"
+    $c.target.user.userid = $acct
+    $g.metadata.product_event_type = /^(4728|4732|4756)$/
+    $g.target.user.userid = $acct
+    $g.target.group.group_display_name = /admin/ nocase
+  match:
+    $acct over 24h
+  condition:
+    $c and $g
+}
+
+// 10. Phishing lures from the dental campaigns, at the email gateway.
+//     Where a parser stores URLs differs; adjust the URL line to suit.
+rule au_hc_lure_subjects {
+  meta:
+    description = "File-share or PRODA/HPOS lures from the 2026 dental campaigns"
+    cards = "F-40, F-41, F-42"
+  events:
+    $e.metadata.event_type = "EMAIL_TRANSACTION"
+    (
+      $e.network.email.subject = /shared a file with you/ nocase
+      or $e.network.email.subject = /re-?link your PRODA account/ nocase
+    )
+  outcome:
+    $subject = array_distinct($e.network.email.subject)
+    $from = array_distinct($e.network.email.from)
+  condition:
+    $e
+}
