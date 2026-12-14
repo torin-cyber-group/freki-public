@@ -1,0 +1,16 @@
+rule au_healthcare_threats_2026_iocs_match {
+  meta:
+    description = "Matches indicators from Threats to Australian healthcare providers 2026"
+    data_table = "AU_HEALTHCARE_THREATS_2026_IOCs"
+
+  events:
+    (
+      $e.principal.ip in %AU_HEALTHCARE_THREATS_2026_IOCs.indicator
+      or $e.target.ip in %AU_HEALTHCARE_THREATS_2026_IOCs.indicator
+      or $e.network.dns.questions.name in %AU_HEALTHCARE_THREATS_2026_IOCs.indicator nocase
+      or $e.target.hostname in %AU_HEALTHCARE_THREATS_2026_IOCs.indicator nocase
+    )
+
+  condition:
+    $e
+}

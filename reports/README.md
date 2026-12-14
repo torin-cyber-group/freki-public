@@ -16,6 +16,7 @@ in it can be traced to its source.
 | [AGD Family Dispute Resolution Register incident](agd-fdr-register-incident/README.md) | Unauthorised access to the Attorney-General's Department's FDR Register, and how it was reported |
 | [TeamPCP and the GitHub breach](teampcp-2026/README.md) | The 2026 developer supply chain campaign that poisoned Trivy, Checkmarx, LiteLLM, TanStack and Nx Console and reached GitHub's internal repositories ([executive summary](teampcp-2026/executive-summary.md)) |
 | [Woolworths Group cyber incidents](woolworths-cyber-incident-2026/README.md) | The December 2026 customer database breach, the second incident that took online services down, the data offered for sale, and what it means for Australian organisations ([executive summary](woolworths-cyber-incident-2026/executive-summary.md)) |
+| [Threats to Australian healthcare providers in 2026](au-healthcare-threats-2026/README.md) | Phishing, business email compromise, ransomware and the December 2027 Dataleaks extortion campaign against Australian health and aged care providers, with hunts and indicators ([executive summary](au-healthcare-threats-2026/executive-summary.md)) |
 
 ## How to read a report
 
