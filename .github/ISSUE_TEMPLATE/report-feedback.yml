@@ -1,0 +1,63 @@
+name: Report feedback
+description: Tell us whether a report was useful, what was missing, or what we got wrong.
+title: "[Feedback] <report ID>: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Don't include anything from your own environment: no host names, internal addresses, logs, indicators from your network or details of a compromise.
+  - type: dropdown
+    id: report
+    attributes:
+      label: Report
+      description: The report this feedback is about.
+      options:
+        - cve-2026-142748 (NemesIIS)
+        - cve-2026-105519
+        - cve-2026-145705 (iis2bleed)
+        - au-healthcare-threats-2026
+        - woolworths-cyber-incident-2026
+        - agd-fdr-register-incident
+        - teampcp-2026
+        - Other (name it below)
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role
+      options:
+        - SOC analyst
+        - Detection engineer
+        - Threat hunter
+        - Incident responder
+        - Vulnerability management
+        - Threat intelligence
+        - Manager or executive
+        - Other
+  - type: dropdown
+    id: answered
+    attributes:
+      label: Did the report answer your questions?
+      options:
+        - "Yes"
+        - Partly
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: useful
+    attributes:
+      label: What was useful
+      description: Sections, tables, hunts or indicators you used.
+  - type: textarea
+    id: missing
+    attributes:
+      label: What was missing or unclear
+      description: Questions the report didn't answer, or steps you couldn't act on.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Anything we got wrong
+      description: Name the section, and link a public source if you have one.
